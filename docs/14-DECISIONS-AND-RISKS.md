@@ -44,3 +44,7 @@
 
 ## Kako spreminjamo odločitev
 Nove arhitekturne odločitve dodaj v ta dokument z datumom, kontekstom, izbrano možnostjo, alternativami in posledicami. Ne uvajaj novih knjižnic ali baze zgolj zaradi popularnosti.
+
+# Dodatek: Naloga 4 — lokalni Gemini odjemalec (2026-11-09)
+
+Za fakultetno Nalogo 4 je bila sprejeta ozko omejena izjema od pravila, da frontend kliče samo lasten `/api`: Gemini in potrebna NHL statistika se kličeta neposredno iz React aplikacije. Zahteva naloge izrecno prepoveduje dodajanje backenda ali druge infrastrukture. Posledica je, da je `VITE_GEMINI_API_KEY` v brskalniku viden; implementacija je zato samo lokalna demonstracija in ni dovoljena kot produkcijski varnostni vzorec. Pred morebitno javno objavo je potreben strežniški posrednik in odstranitev ključa iz frontend builda.

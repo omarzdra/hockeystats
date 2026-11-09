@@ -6,6 +6,7 @@ import {
   type Language,
 } from './features/open-data/i18n';
 import { OpenDataPage } from './pages/OpenDataPage';
+import { AIHockeyAnalystPage } from './pages/AIHockeyAnalystPage';
 
 export function App() {
   const [language, setLanguage] = useState<Language>('en');
@@ -24,6 +25,7 @@ export function App() {
         </NavLink>
         <nav aria-label={copy.mainNavigation}>
           <NavLink to="/open-data">{copy.openData}</NavLink>
+          <NavLink to="/ai-analyst">AI Analyst</NavLink>
           <a href="https://data.europa.eu/" target="_blank" rel="noreferrer">
             {copy.europeanPortal} <span aria-hidden="true">↗</span>
           </a>
@@ -45,6 +47,7 @@ export function App() {
           path="/open-data"
           element={<OpenDataPage language={language} />}
         />
+        <Route path="/ai-analyst" element={<AIHockeyAnalystPage />} />
         <Route path="*" element={<Navigate replace to="/open-data" />} />
       </Routes>
       <footer>
