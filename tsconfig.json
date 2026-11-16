@@ -18,6 +18,7 @@
     "src/**/*.js",
     "src/**/*.ts",
     "src/**/*.tsx",
+    "server/**/*.ts",
     "scripts/**/*.js",
     "test/**/*.js",
     "test/**/*.ts",

@@ -6,7 +6,13 @@ import tseslint from 'typescript-eslint';
 
 export default [
   {
-    ignores: ['node_modules/**', 'dist/**', 'data/filtrirano.json'],
+    ignores: [
+      'node_modules/**',
+      'dist/**',
+      '.grpc-dist/**',
+      'data/filtrirano.json',
+      'src/grpc/generated/**',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

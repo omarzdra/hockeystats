@@ -14,11 +14,19 @@ export default defineConfig({
   server: {
     proxy: {
       '/nhl-api': nhlProxy,
+      '^/grpc/': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
     },
   },
   preview: {
     proxy: {
       '/nhl-api': nhlProxy,
+      '^/grpc/': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
     },
   },
 });

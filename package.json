@@ -5,15 +5,24 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:all": "concurrently --kill-others-on-fail --names RPC,WEB \"npm:grpc:server\" \"npm:dev\"",
+    "grpc:server": "npm run build:grpc && node .grpc-dist/server/grpc/server.js",
+    "build:grpc": "tsc -p tsconfig.grpc.json",
+    "proto:generate": "buf generate",
+    "proto:lint": "buf lint",
     "xml": "node src/xml-json/index.js",
     "parse:nhl-news": "node scripts/nhlNewsParser.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && npm run build:grpc && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@bufbuild/protobuf": "^2.17.0",
+    "@connectrpc/connect": "^2.3.0",
+    "@connectrpc/connect-node": "^2.3.0",
+    "@connectrpc/connect-web": "^2.3.0",
     "@google/genai": "^3.0.0",
     "chart.js": "^4.6.1",
     "fast-xml-parser": "^5.3.1",
@@ -26,6 +35,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@bufbuild/buf": "^1.75.0",
+    "@bufbuild/protoc-gen-es": "^2.17.0",
     "@eslint/js": "^9.37.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
@@ -33,6 +44,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.2.0",
+    "concurrently": "^10.0.7",
     "eslint": "^9.37.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
@@ -45,5 +57,8 @@
   },
   "overrides": {
     "underscore": "^1.13.8"
+  },
+  "allowScripts": {
+    "@bufbuild/buf@1.75.0": true
   }
 }

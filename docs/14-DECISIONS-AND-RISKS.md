@@ -1,5 +1,16 @@
 # 14 — Arhitekturne odločitve (ADR) in tveganja
 
+## ADR-008: ConnectRPC in gRPC-Web za Nalogo 5 (2026-11-13)
+
+**Kontekst:** brskalnik ne more neposredno uporabljati običajnega HTTP/2 gRPC,
+naloga pa zahteva Protocol Buffers, najmanj štiri RPC-je in sprotni prikaz
+server streama. **Sprejeto:** ConnectRPC Node adapter in generirani Protobuf-ES
+tipi; React uporablja izrecno `createGrpcWebTransport`. Vite med razvojem
+posreduje `/grpc` na ločen Node proces, zato dodatni Envoy ni potreben.
+**Posledice:** projekt dobi majhen strežniški proces na portu 8080 in korak
+`proto:generate`. Zunanji NHL JSON ostaja za adaptersko mejo. To je dopolnitev
+obstoječega študijskega projekta in ne zamenjava načrtovanega REST API-ja.
+
 ## ADR-001: SPA namesto SSR
 **Sprejeto:** React + Vite + TypeScript, ker glavna funkcija ni SEO, temveč dinamična analiza in grafi. **Trade-off:** manj SSR; če zahteva po SEO nastane pozneje, ponovno odloči.
 

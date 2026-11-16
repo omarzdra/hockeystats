@@ -348,6 +348,23 @@ data/parsed/nhl_news.json
 
 Več informacij je v [dokumentaciji parserja](docs/PARSER.md).
 
+## gRPC – Naloga 5
+
+Naloga 5 dodaja en protobuf `HockeyStatsService` s štirimi RPC metodami:
+`GetTeams`, `GetGamesByDate`, `GetGameDetails` in server-streaming
+`StreamGamesByDate`. React odjemalec uporablja pravi gRPC-Web transport in
+prejeta sporočila toka prikazuje sproti.
+
+```bash
+npm install
+npm run proto:generate
+npm run dev:all
+```
+
+Frontend je na `http://localhost:5173/grpc-demo`, RPC strežnik pa na
+`http://localhost:8080/grpc`. Podrobna arhitektura, sporočila, napake in postopek
+demonstracije so v [docs/GRPC.md](docs/GRPC.md).
+
 ## Open Data / PC-Axis
 
 Pot `/open-data` prikazuje evropske odprte podatke o španskem federiranem

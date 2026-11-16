@@ -1,0 +1,14 @@
+version: v2
+modules:
+  - path: proto
+lint:
+  use:
+    # The assignment requires package "hockeystats" and shared request/response
+    # messages, which intentionally differ from Buf's opinionated STANDARD names.
+    - MINIMAL
+  except:
+    # The assignment fixes the schema location at proto/hockeystats.proto.
+    - PACKAGE_DIRECTORY_MATCH
+breaking:
+  use:
+    - FILE

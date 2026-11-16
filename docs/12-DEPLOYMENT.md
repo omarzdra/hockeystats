@@ -45,6 +45,12 @@ Vite `VITE_` vrednosti so javne v JS bundle; v njih **ni skrivnosti**.
 - `CORS_ORIGIN`: HTTPS domena frontenda brez nepotrebnega wildcard.
 - Railway runtime filesystem je lahko efemeren. **Ne računaj**, da se lokalni CSV po deployu ohrani na disku ali se sinhronizira med instancami.
 
+## Lokalni gRPC-Web proces (Naloga 5)
+
+Za lokalno demonstracijo so na voljo `GRPC_PORT=8080`,
+`GRPC_STREAM_DELAY_MS=300` in opcijski javni `VITE_GRPC_BASE_URL`. Če zadnji ni
+nastavljen, frontend uporablja same-origin `/grpc` in lokalni Vite proxy.
+
 ## Strategija MoneyPuck artefakta za deployment
 Privzeta strategija MVP: uvozno skripto poženi **pred buildom/releasom**, generiraj omejen artefakt, vključuj ga v deployment output. Alternativa je object storage in load ob startu, toda zahteva dodatno infrastrukturo in ni vključena v MVP.
 

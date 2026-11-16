@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package hockeystats;
+
+message EmptyRequest {}
+
+message Team {
+  string abbreviation = 1;
+  string name = 2;
+  string logo = 3;
+}
+
+message Game {
+  int64 game_id = 1;
+  string date = 2;
+  string home_team = 3;
+  string away_team = 4;
+  optional int32 home_score = 5;
+  optional int32 away_score = 6;
+  string game_state = 7;
+}
+
+message TeamsResponse {
+  repeated Team teams = 1;
+}
+
+message GamesByDateRequest {
+  string date = 1;
+}
+
+message GamesResponse {
+  repeated Game games = 1;
+}
+
+message GameDetailsRequest {
+  int64 game_id = 1;
+}
+
+service HockeyStatsService {
+  rpc GetTeams(EmptyRequest) returns (TeamsResponse);
+  rpc GetGamesByDate(GamesByDateRequest) returns (GamesResponse);
+  rpc GetGameDetails(GameDetailsRequest) returns (Game);
+  rpc StreamGamesByDate(GamesByDateRequest) returns (stream Game);
+}
