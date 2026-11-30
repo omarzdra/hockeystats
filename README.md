@@ -365,6 +365,34 @@ Frontend je na `http://localhost:5173/grpc-demo`, RPC strežnik pa na
 `http://localhost:8080/grpc`. Podrobna arhitektura, sporočila, napake in postopek
 demonstracije so v [docs/GRPC.md](docs/GRPC.md).
 
+## Named Pipes – Naloga 6
+
+**NHL Goalie Comparison** na `http://localhost:5173/goalie-comparison` dinamično
+pridobi dejanske NHL vratarje, fotografije in posamezne nastope. Omogoča iskanje
+po imenu, izbiro sezone, rednega dela/končnice ter celotne sezone ali zadnjih
+5/10/20 tekem. Lokalni API normalizira NHL podatke, ločen proces **Hockey
+Statistics Worker** pa prek dejanske Windows poimenovane cevi (na Unix domain
+socketa) sam izračuna SV%, GAA, obrambe, odločitve, shutoute, standardni odklon,
+formo in vse razlike. UI prikaže primerjalno tabelo, fotografiji in grafe.
+Ni demonstracijskih statistik ali izmišljenega nadomestila ob odpovedi NHL.
+
+```bash
+npm run dev:all       # UI + obstoječi API/gRPC + ločen IPC worker
+npm run test:ipc      # unit, dejanski IPC procesi in UI test
+npm run smoke:goalies # živi NHL → REST API → cev → ločen worker (potrebuje internet)
+```
+
+Za demonstracijo odpovedi zaženi v treh terminalih `npm run grpc:server`,
+`npm run dev` in `npm run ipc:server`. Ustavi samo worker s Ctrl+C, sproži analizo,
+pokaži napako in Retry, znova zaženi worker in klikni Retry. API in UI ostaneta
+aktivna. PowerShell lahko zahteva zapis `npm.cmd`.
+Celotna navodila, protokol, formule, testi in demonstracija profesorju:
+[docs/named-pipes.md](docs/named-pipes.md).
+NHL podatki se predpomnijo za 5 minut, čas osvežitve je viden; ob izpadu je
+dovoljen samo označen dejanski NHL predpomnilnik, star največ 24 ur. Napaka NHL
+API-ja je ločena od nedosegljivega workerja. API ključi ali plačljive storitve
+niso potrebni. Stara pot `/goalie-analytics` preusmeri na novo primerjavo.
+
 ## Open Data / PC-Axis
 
 Pot `/open-data` prikazuje evropske odprte podatke o španskem federiranem

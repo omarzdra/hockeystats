@@ -79,6 +79,25 @@ Pri zgodovini preveri, ali je zmaga/poraz po OT/SO pravilno razvrščena; v prim
 Verjetnosti v zgornjem primeru so **izmišljene in niso numerično vezane na lambda**; to je demonstracija javne JSON oblike, ne referenčni testni fixture modela. Implementacija mora vrednosti izračunati iz definiranih funkcij in ohraniti konsistentnost.
 
 ## Pogodbeni testi
+
+### Dodatek Naloga 6
+
+Implementirani lokalni endpointi `GET /api/v1/goalie-comparison/seasons`,
+`GET /api/v1/goalie-comparison/goalies?season=20262027&gameType=2`,
+`GET /api/v1/goalie-comparison/players/:playerId`,
+`GET /api/v1/goalie-comparison/status` in `POST /api/v1/goalie-comparison`
+so opisani v [named-pipes.md](named-pipes.md#rest-api-in-ui). Zaradi zahteve
+naloge analitični odgovor ohrani IPC envelope `requestId/success/transport/data/metadata`.
+SV% je tu izrecno odstotek 0–100, ne verjetnost prediction modela.
+Pogodbe so v `server/ipc/contracts.ts`. Drugi načrtovani REST endpointi niso
+s tem dodatkom označeni kot implementirani.
+POST sprejme `{firstId,secondId,season,gameType,limit,requestId?}`; `limit` je
+0/5/10/20, 0 pomeni celotno sezono. API sam pridobi in normalizira NHL game-log
+obeh igralcev ter pošlje podatke workerju. Odgovor vsebuje še `players`,
+`selection` (tudi dejansko razpoložljivo število tekem) in `sources` s časom
+osvežitve, `cacheHit` ter `stale`. Napake imajo `error.source: nhl | ipc | api`.
+Prejšnji demonstracijski endpoint je odstranjen; produkcijska koda ne uvaža
+testnih fixtures. Podrobna pogodba in primeri so v dokumentaciji Named Pipes.
 - Vsi uspešni odgovori validirani s shared Zod shemo (ali `satisfies` + testom).
 - 400 za neveljaven datum/id/season/abbr.
 - JSON enakih vhodnih zgodovinskih podatkov in modelVersion vrne enako napoved (izjema `computedAt`).

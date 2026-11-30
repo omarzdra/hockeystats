@@ -71,3 +71,19 @@
 3. Implementiraj samo izbor; ne posegaj v druge mejnike, razen blokirajoče odvisnosti.
 4. Testiraj, zapiši command/result in nerazrešene težave.
 5. Predlagaj naslednji, ne začni ga samodejno.
+
+## Samostojna Naloga 6 — Named Pipes (2026-11-30)
+
+Ta dodatek ne potrjuje izvedbe načrtovanih MVP mejnikov M0–M8.
+
+- [x] Samostojen Statistics Worker, Node net, Windows cev in Unix ekvivalent.
+- [x] Validacija, NDJSON medpomnilnik, requestId in strukturirane napake.
+- [x] NHL Goalie Comparison z dejanskim dinamičnim NHL virom, fotografijami in iskanjem.
+- [x] Sezone, redni del/končnica, celotna sezona ali zadnjih 5/10/20 tekem.
+- [x] Worker izračuna tudi odločitve, standardni odklon in razlike vseh statistik.
+- [x] Omejen NHL cache, časi osvežitve in ločene NHL/IPC napake; brez lažnega fallbacka.
+- [x] Lokalni REST API, UI, graf, stanje povezave, timeout, ponovitve in Retry.
+- [x] Dejanski procesni IPC integracijski testi, matematični in UI testi.
+- [x] Typecheck, lint, 74 testov in produkcijski build; 37 testov za to integracijo.
+- [x] Navodila za zagon in demonstracijo v [named-pipes.md](named-pipes.md).
+- [x] Dejanski brskalniški pregled z živim NHL virom, grafoma, mobilnim pogledom 390px in Retry po ponovnem zagonu workerja.

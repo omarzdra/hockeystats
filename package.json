@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:all": "concurrently --kill-others-on-fail --names RPC,WEB \"npm:grpc:server\" \"npm:dev\"",
+    "dev:all": "npm run build:grpc && concurrently --kill-others-on-fail --names RPC,WEB,IPC \"node .grpc-dist/server/grpc/server.js\" \"npm:dev\" \"node .grpc-dist/server/ipc/worker.js\"",
     "grpc:server": "npm run build:grpc && node .grpc-dist/server/grpc/server.js",
     "build:grpc": "tsc -p tsconfig.grpc.json",
     "proto:generate": "buf generate",
@@ -14,9 +14,12 @@
     "parse:nhl-news": "node scripts/nhlNewsParser.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "npm run build:grpc && vitest run",
     "build": "npm run typecheck && npm run build:grpc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "ipc:server": "npm run build:grpc && node .grpc-dist/server/ipc/worker.js",
+    "test:ipc": "npm run build:grpc && vitest run test/analytics.test.ts test/named-pipe.test.ts test/goalie-ui.test.tsx test/nhl-goalies.test.ts",
+    "smoke:goalies": "npm run build:grpc && node scripts/goalieSmoke.mjs"
   },
   "dependencies": {
     "@bufbuild/protobuf": "^2.17.0",

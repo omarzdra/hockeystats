@@ -8,6 +8,7 @@ import {
 import { OpenDataPage } from './pages/OpenDataPage';
 import { AIHockeyAnalystPage } from './pages/AIHockeyAnalystPage';
 import { GrpcDemoPage } from './pages/GrpcDemoPage';
+import { GoalieComparisonPage } from './pages/GoalieComparisonPage';
 
 export function App() {
   const [language, setLanguage] = useState<Language>('en');
@@ -28,6 +29,7 @@ export function App() {
           <NavLink to="/open-data">{copy.openData}</NavLink>
           <NavLink to="/ai-analyst">AI Analyst</NavLink>
           <NavLink to="/grpc-demo">gRPC Demo</NavLink>
+          <NavLink to="/goalie-comparison">Goalie Comparison</NavLink>
           <a href="https://data.europa.eu/" target="_blank" rel="noreferrer">
             {copy.europeanPortal} <span aria-hidden="true">↗</span>
           </a>
@@ -51,6 +53,8 @@ export function App() {
         />
         <Route path="/ai-analyst" element={<AIHockeyAnalystPage />} />
         <Route path="/grpc-demo" element={<GrpcDemoPage />} />
+        <Route path="/goalie-comparison" element={<GoalieComparisonPage />} />
+        <Route path="/goalie-analytics" element={<Navigate replace to="/goalie-comparison" />} />
         <Route path="*" element={<Navigate replace to="/open-data" />} />
       </Routes>
       <footer>

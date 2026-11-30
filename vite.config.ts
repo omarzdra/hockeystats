@@ -13,6 +13,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
+      '/api': { target: 'http://localhost:8080', changeOrigin: true },
       '/nhl-api': nhlProxy,
       '^/grpc/': {
         target: 'http://localhost:8080',
@@ -22,6 +23,7 @@ export default defineConfig({
   },
   preview: {
     proxy: {
+      '/api': { target: 'http://localhost:8080', changeOrigin: true },
       '/nhl-api': nhlProxy,
       '^/grpc/': {
         target: 'http://localhost:8080',

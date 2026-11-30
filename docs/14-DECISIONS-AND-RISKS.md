@@ -1,5 +1,23 @@
 # 14 — Arhitekturne odločitve (ADR) in tveganja
 
+## ADR-009: Lokalni Named Pipe worker za Nalogo 6 (2026-11-30)
+
+Obstoječi Node HTTP strežnik iz Naloge 5 dobi omejen `/api/v1/goalie-comparison`
+REST vmesnik. Ne uvajamo Express ali novega npm workspace samo zaradi te naloge.
+Analitika se izračuna v ločenem procesu prek Node `net` IPC, na Windows po
+poimenovani cevi, na Unix po domain socketu. Ohranimo obstoječi CSS in Chart.js.
+Skupni tipi in Zod pogodbe tega dodatka so v `server/ipc/contracts.ts`; frontend
+uvaža le TypeScript tipe. Dopolnitev naloge zamenja prvotni sintetični vir z
+dejanskim NHL Stats directory, player landing in game-log adapterjem.
+NHL Edge je živo preverjen, vendar ni potreben za zahtevane izračune in ga
+aplikacija ne kliče. Zod validacija in normalizacija ostajata v API procesu;
+worker uporablja izključno normalizirane posamezne nastope, ne summary statistik.
+Predpomnilnik je omejen na 256 odgovorov, TTL 5 minut; dejanski starejši podatki
+so dovoljeni največ 24 ur in le z oznako stale ob prehodni odpovedi vira.
+Sintetični podatki obstajajo samo v testih. Gre za ozko dopolnitev repozitorija, ne
+izvedbo načrtovanega MVP ali spremembo prediction modela. Podrobnosti in
+omejitve: [named-pipes.md](named-pipes.md).
+
 ## ADR-008: ConnectRPC in gRPC-Web za Nalogo 5 (2026-11-13)
 
 **Kontekst:** brskalnik ne more neposredno uporabljati običajnega HTTP/2 gRPC,

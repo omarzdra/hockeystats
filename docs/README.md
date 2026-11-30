@@ -12,6 +12,9 @@ HockeyStats je študentski projekt integracije spletnih storitev (TIDS). Namen j
 5. [`11-MILESTONES.md`](11-MILESTONES.md) — izgradnja po etapah.
 
 ## Dokumenti po temi
+
+Naloga 6: [Named Pipes in NHL Goalie Comparison](named-pipes.md) – dejanski NHL
+podatki, lokalni worker, protokol, statistike, cache, testi in demonstracija odpovedi.
 | Dokument | Vsebina |
 |---|---|
 | [`03-NHL-INTEGRATION.md`](03-NHL-INTEGRATION.md) | NHL API endpointi, validacija, cache, časovni pas |

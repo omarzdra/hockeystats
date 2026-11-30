@@ -1,0 +1,73 @@
+{
+  "capturedAt": "2026-11-30T10:49:02.293Z",
+  "note": "Minimal real NHL field snapshots for automated tests only. Never imported by production code.",
+  "samples": [
+    {
+      "url": "https://api-web.nhle.com/v1/player/8476883/game-log/20262027/2",
+      "playerId": "8476883",
+      "seasonId": 20262027,
+      "gameTypeId": 2,
+      "gameLog": [
+        {
+          "gameId": 2026020416,
+          "gameDate": "2026-11-28",
+          "opponentAbbrev": "FLA",
+          "teamAbbrev": "TBL",
+          "shotsAgainst": 17,
+          "goalsAgainst": 1,
+          "toi": "60:00",
+          "decision": "W",
+          "shutouts": 0
+        },
+        {
+          "gameId": 2026020388,
+          "gameDate": "2026-11-25",
+          "opponentAbbrev": "CAR",
+          "teamAbbrev": "TBL",
+          "shotsAgainst": 29,
+          "goalsAgainst": 2,
+          "toi": "58:47",
+          "decision": "L",
+          "shutouts": 0
+        }
+      ]
+    },
+    {
+      "url": "https://api-web.nhle.com/v1/player/8476883/game-log/20252026/3",
+      "playerId": "8476883",
+      "seasonId": 20252026,
+      "gameTypeId": 3,
+      "gameLog": [
+        {
+          "gameId": 2025030126,
+          "gameDate": "2026-05-01",
+          "opponentAbbrev": "MTL",
+          "teamAbbrev": "TBL",
+          "shotsAgainst": 30,
+          "goalsAgainst": 0,
+          "toi": "69:03",
+          "decision": "W",
+          "shutouts": 1
+        }
+      ]
+    },
+    {
+      "url": "https://api-web.nhle.com/v1/player/8485545/game-log/20262027/2",
+      "playerId": "8485545",
+      "seasonId": 20262027,
+      "gameTypeId": 2,
+      "gameLog": [
+        {
+          "gameId": 2026020165,
+          "gameDate": "2026-10-22",
+          "opponentAbbrev": "VAN",
+          "teamAbbrev": "DET",
+          "shotsAgainst": 8,
+          "goalsAgainst": 1,
+          "toi": "19:45",
+          "shutouts": 0
+        }
+      ]
+    }
+  ]
+}

@@ -187,3 +187,76 @@ textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(104,225,2
   .chart-frame { height: 300px; }
   footer { flex-direction: column; }
 }
+.goalie-page { max-width: 1180px; }
+.goalie-hero { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding: 20px 0 40px; }
+.goalie-hero h1 { font-size: clamp(2.8rem, 6.5vw, 5.6rem); }
+.goalie-hero p { color: var(--muted); line-height: 1.7; margin: 24px 0 0; }
+.goalie-connection { flex-shrink: 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 10px; font-size: .78rem; background: var(--panel); }
+.goalie-connection small { display: block; margin: 8px 0 0 16px; color: var(--muted); }
+.goalie-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 9px; background: #ffd479; }
+.goalie-dot.connected { background: #71e6a1; box-shadow: 0 0 12px #71e6a155; }
+.goalie-toolbar { display: grid; grid-template-columns: 1fr 1.2fr 1fr auto; align-items: end; gap: 18px; margin-bottom: 24px; }
+.goalie-page label { display: grid; gap: 9px; font-size: .75rem; color: var(--muted); }
+.goalie-toolbar .generate-button { margin: 0; min-height: 46px; }
+.goalie-duel { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.goalie-picker { min-width: 0; padding: 26px; border: 1px solid var(--line); border-top: 2px solid var(--cyan); border-radius: 12px; background: linear-gradient(145deg,#102337,#09131f); }
+.goalie-picker:nth-child(2) { border-top-color: #a99bff; background: linear-gradient(145deg,#201f39,#09131f); }
+.goalie-player-heading { display: flex; justify-content: space-between; color: var(--muted); font: .7rem monospace; }
+.goalie-identity { display: flex; align-items: center; gap: 18px; min-height: 135px; margin: 10px 0 22px; }
+.goalie-identity > div:not(.goalie-headshot) { min-width: 0; }
+.goalie-identity h2 { margin: 0; font-size: clamp(1.1rem,2.3vw,1.9rem); letter-spacing: -.04em; }
+.goalie-identity p { color: var(--cyan); font-size: .8rem; }
+.goalie-picker:nth-child(2) .goalie-identity p { color: #bdb2ff; }
+.goalie-identity small, .goalie-picker > small { color: var(--muted); font-size: .7rem; }
+.goalie-headshot { width: 112px; height: 112px; flex-shrink: 0; object-fit: contain; border-radius: 50%; background: #ffffff09; border: 1px solid var(--line); }
+.goalie-initials { display: grid; place-items: center; font-size: 2rem; color: var(--muted); }
+.goalie-logo { width: 40px; height: 40px; margin-left: auto; object-fit: contain; }
+.goalie-picker label { margin-bottom: 14px; }
+.goalie-picker input { width: 100%; min-width: 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: 6px; color: #eff8ff; background: #0b1726; outline: none; }
+.goalie-picker input:focus-visible { border-color: var(--cyan); }
+.goalie-picker select { text-overflow: ellipsis; }
+.goalie-source { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--muted); font-size: .7rem; margin: 14px 0 24px; }
+.goalie-loading { display: flex; align-items: center; gap: 16px; padding: 20px 0; color: var(--muted); }
+.goalie-empty { padding: 44px 24px; border: 1px dashed var(--line); border-radius: 10px; text-align: center; color: var(--muted); }
+.goalie-results { margin-top: 40px; }
+.goalie-receipt { padding: 14px 18px; background: #68e1fd08; border-left: 2px solid var(--cyan); font-size: .78rem; color: #c4e5ef; }
+.goalie-receipt small { display: block; margin-top: 8px; overflow-wrap: anywhere; color: var(--muted); }
+.goalie-result-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-top: 32px; }
+.goalie-result-heading h2 { font-size: 2rem; letter-spacing: -.04em; }
+.goalie-result-heading > span { color: var(--muted); font-size: .8rem; }
+.goalie-table { overflow-x: auto; }
+.goalie-table table { width: 100%; border-collapse: collapse; }
+.goalie-table th, .goalie-table td { padding: .8rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; font-size: .8rem; }
+.goalie-table caption { text-align: left; color: var(--muted); font-size: .7rem; padding: 16px; }
+.goalie-comparison-table { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.goalie-comparison-table th small { display: block; color: var(--muted); font-size: .62rem; font-weight: 400; margin-top: 6px; }
+.goalie-comparison-table td { font-variant-numeric: tabular-nums; }
+.goalie-leading { color: #8cf1bc; background: #71e6a108; font-weight: 700; }
+.goalie-indicator { color: var(--cyan); font-size: .7rem; }
+.goalie-indicator.side-1 { color: #bdb2ff; }
+.goalie-indicator.side--1 { color: var(--muted); }
+.goalie-charts { margin: 24px 0; grid-template-columns: 1.3fr 1fr; }
+.goalie-performance h3 { margin: 0 0 24px; }
+.goalie-performance p { font-size: .8rem; line-height: 1.8; }
+.goalie-form { display: flex; gap: 40px; }
+.goalie-form span { display: block; color: var(--muted); font-size: .65rem; }
+.goalie-form strong { display: block; color: var(--cyan); font-size: 2rem; margin-top: 10px; }
+.goalie-method { margin: 28px 0; padding: 22px; border: 1px solid var(--line); border-radius: 10px; }
+.goalie-method p { font-size: .8rem; }
+.goalie-page button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+.goalie-page > .grpc-alert button, .goalie-picker button { border: 1px solid var(--line); background: #17283a; border-radius: 5px; color: white; padding: 8px 12px; cursor: pointer; }
+@media(max-width: 1000px) {
+  .site-header { height: auto; min-height: 78px; flex-wrap: wrap; gap: 18px; padding: 18px 0; }
+  .site-header nav { flex-wrap: wrap; gap: 16px; }
+  .goalie-hero { flex-direction: column; align-items: start; }
+  .goalie-toolbar { grid-template-columns: 1fr 1fr; }
+  .goalie-charts { grid-template-columns: 1fr; }
+  .goalie-logo { display: none; }
+}
+@media(max-width: 650px) {
+  .goalie-duel, .goalie-toolbar { grid-template-columns: 1fr; }
+  .goalie-picker { padding: 20px; }
+  .goalie-result-heading { flex-direction: column; gap: 0; }
+  .goalie-headshot { width: 90px; height: 90px; }
+  .goalie-identity h2 { font-size: 1.5rem; }
+}

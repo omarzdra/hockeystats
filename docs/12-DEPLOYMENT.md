@@ -47,6 +47,15 @@ Vite `VITE_` vrednosti so javne v JS bundle; v njih **ni skrivnosti**.
 
 ## Lokalni gRPC-Web proces (Naloga 5)
 
+Naloga 6 uporablja isti lokalni HTTP proces in dodaten IPC worker.
+`npm run dev:all` zažene vse tri procese; `npm run ipc:server` zažene samo worker.
+Opcijski **strežniški** `HOCKEYSTATS_PIPE_PATH` spremeni pot cevi in mora biti
+enak v okolju API in workerja. Privzeto `\\.\pipe\hockeystats-analytics` na
+Windows oziroma `hockeystats-analytics.sock` v OS začasni mapi na Unix.
+Skrivnosti niso potrebne. Spremenljivke se podajo prek okolja terminala;
+Node skripte `.env` samodejno ne nalagajo. Vite `/api` proxy pričakuje port 8080.
+Pri spremembi `GRPC_PORT` uskladi tudi proxy. Glej [named-pipes.md](named-pipes.md).
+
 Za lokalno demonstracijo so na voljo `GRPC_PORT=8080`,
 `GRPC_STREAM_DELAY_MS=300` in opcijski javni `VITE_GRPC_BASE_URL`. Če zadnji ni
 nastavljen, frontend uporablja same-origin `/grpc` in lokalni Vite proxy.
